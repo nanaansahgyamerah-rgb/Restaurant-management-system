@@ -22,12 +22,8 @@ export default function Login() {
     try {
       const success = await login(email, password);
       if (success) {
-        // Navigate based on user role
-        if (email === 'admin@gmail.com') {
-          navigate('/admin/dashboard');
-        } else {
-          navigate('/customer');
-        }
+        // Navigate to landing page after successful login
+        navigate('/');
       } else {
         setError('Invalid email or password');
       }

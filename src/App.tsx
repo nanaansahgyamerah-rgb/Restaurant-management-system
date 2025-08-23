@@ -37,7 +37,7 @@ function ProtectedRoute({ children, requiredRole }: { children: React.ReactNode;
 }
 
 function AppRoutes() {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
 
   return (
     <Routes>
@@ -79,13 +79,7 @@ function AppRoutes() {
 
       {/* Redirect authenticated users */}
       <Route path="*" element={
-        isAuthenticated ? (
-          user?.role === 'admin' ? 
-            <Navigate to="/admin/dashboard" replace /> : 
-            <Navigate to="/customer" replace />
-        ) : (
-          <Navigate to="/" replace />
-        )
+        <Navigate to="/" replace />
       } />
     </Routes>
   );
