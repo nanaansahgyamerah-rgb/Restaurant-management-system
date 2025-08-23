@@ -15,11 +15,11 @@ export default function Header() {
   };
 
   const navLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/menu', label: 'Menu' },
-    { path: '/reservations', label: 'Reservations' },
-    { path: '/about', label: 'About Us' },
-    { path: '/contact', label: 'Contact' }
+    { path: '/customer', label: 'Home' },
+    { path: '/customer/menu', label: 'Menu' },
+    { path: '/customer/reservations', label: 'Reservations' },
+    { path: '/customer/about', label: 'About Us' },
+    { path: '/customer/contact', label: 'Contact' }
   ];
 
   return (
