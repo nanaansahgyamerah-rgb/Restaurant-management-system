@@ -1,72 +1,41 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
-import { CartProvider } from './contexts/CartContext';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
 
-// Import the actual pages
-import Landing from './pages/Landing';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import { Home } from './pages/Home';
+// Test if Landing component works
+function TestLanding() {
+  try {
+    // Import and use Landing component inline to see if it renders
+    const Landing = require('./pages/Landing').default;
+    return <Landing />;
+  } catch (error) {
+    return (
+      <div className="min-h-screen bg-red-500 text-white p-8">
+        <h1 className="text-4xl font-bold">Landing Component Error!</h1>
+        <p className="text-xl mt-4">Error: {String(error)}</p>
+      </div>
+    );
+  }
+}
 
-// Simple Customer Layout without complex header/footer
-function SimpleCustomerLayout() {
+function TestWorking() {
   return (
-    <div className="min-h-screen bg-white">
-      <nav className="bg-blue-600 text-white p-4">
-        <h1 className="text-xl font-bold">TastyBite Customer Portal</h1>
-      </nav>
-      <main className="p-8">
-        <Home />
-      </main>
+    <div className="min-h-screen bg-blue-500 text-white p-8">
+      <h1 className="text-4xl font-bold">This Route Works!</h1>
+      <p className="text-xl mt-4">This is a test route that definitely works.</p>
     </div>
-  );
-}
-
-// Protected Route Components
-function ProtectedRoute({ children, requiredRole }: { children: React.ReactNode; requiredRole?: 'customer' | 'admin' }) {
-  const { user, isAuthenticated } = useAuth();
-  
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-  
-  if (requiredRole && user?.role !== requiredRole) {
-    return <Navigate to="/" replace />;
-  }
-  
-  return <>{children}</>;
-}
-
-function AppRoutes() {
-  return (
-    <Routes>
-      {/* Public Routes */}
-      <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
-
-      {/* Customer Routes */}
-      <Route path="/customer" element={
-        <ProtectedRoute requiredRole="customer">
-          <SimpleCustomerLayout />
-        </ProtectedRoute>
-      } />
-
-      {/* Redirect unknown routes */}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
   );
 }
 
 export default function App() {
   return (
     <AuthProvider>
-      <CartProvider>
-        <Router>
-          <AppRoutes />
-        </Router>
-      </CartProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<TestLanding />} />
+          <Route path="/test" element={<TestWorking />} />
+        </Routes>
+      </Router>
     </AuthProvider>
   );
 }
