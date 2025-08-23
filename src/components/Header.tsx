@@ -52,9 +52,9 @@ export default function Header() {
               ))}
               
               <Link
-                to="/checkout"
+                to="/customer/checkout"
                 className={`flex items-center space-x-1 text-sm font-medium transition-colors ${
-                  isActive('/checkout')
+                  isActive('/customer/checkout')
                     ? 'text-blue-600'
                     : 'text-gray-700 hover:text-blue-600'
                 }`}
@@ -79,7 +79,7 @@ export default function Header() {
             {/* Mobile menu button */}
             <div className="md:hidden flex items-center space-x-4">
               <Link
-                to="/checkout"
+                to="/customer/checkout"
                 className="flex items-center space-x-1 text-gray-700 hover:text-blue-600"
               >
                 <ShoppingCart className="w-5 h-5" />
