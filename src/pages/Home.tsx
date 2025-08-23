@@ -56,14 +56,14 @@ export function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
                 <Link
-                  to="/menu"
+                  to="/customer/menu"
                   className="inline-flex items-center justify-center bg-blue-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg hover:bg-blue-700 transition-colors font-medium text-center"
                 >
                   <Utensils className="w-5 h-5 mr-2" />
                   Browse Menu
                 </Link>
                 <Link
-                  to="/reservations"
+                  to="/customer/reservations"
                   className="inline-flex items-center justify-center border-2 border-blue-600 text-blue-600 px-6 sm:px-8 py-3 sm:py-4 rounded-lg hover:bg-blue-50 transition-colors font-medium text-center"
                 >
                   <Calendar className="w-5 h-5 mr-2" />
@@ -122,7 +122,7 @@ export function Home() {
               <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">2-Course Lunch ₵72</h3>
               <p className="text-sm sm:text-base text-gray-600 mb-6">Mon-Fri, 11:30am-2:30pm</p>
               <Link
-                to="/menu"
+                to="/customer/menu"
                 className="inline-flex items-center bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm sm:text-base"
               >
                 Order Now
@@ -132,7 +132,7 @@ export function Home() {
               <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Drinks & Bites 4-6pm</h3>
               <p className="text-sm sm:text-base text-gray-600 mb-6">Half-price cocktails and small plates</p>
               <Link
-                to="/menu"
+                to="/customer/menu"
                 className="inline-flex items-center border-2 border-blue-600 text-blue-600 px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-blue-50 transition-colors font-medium text-sm sm:text-base"
               >
                 See Menu
